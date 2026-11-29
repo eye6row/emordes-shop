@@ -11,3 +11,21 @@ main{padding:32px 24px 80px;min-height:70vh}.title{text-transform:uppercase;font
 .btn{display:block;text-align:center;background:#000;color:#fff;padding:14px;text-transform:uppercase;font-size:11px;letter-spacing:.12em;margin-top:20px}.btn:hover{background:#333}
 .crumb{display:block;margin-bottom:20px;text-transform:uppercase;font-size:11px}
 footer{border-top:1px solid #000;padding:24px;display:flex;justify-content:space-between;text-transform:uppercase;font-size:11px;flex-wrap:wrap;gap:12px}
+:root{--ox:#5a0f1a}
+.brand{font-family:"UnifrakturCook","Old English Text MT",serif;font-weight:700;font-size:30px;letter-spacing:.02em;text-transform:none}
+.tartan{height:6px;background:repeating-linear-gradient(90deg,var(--ox) 0 2px,transparent 2px 7px,#000 7px 8px,transparent 8px 14px),repeating-linear-gradient(0deg,rgba(0,0,0,.0) 0 1px,transparent 1px 2px);border-bottom:1px solid #000}
+header{border-bottom:0}
+.title{font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;text-transform:none;letter-spacing:0;font-style:italic;display:flex;align-items:baseline;gap:12px}
+.title small{font-family:Helvetica,Arial,sans-serif;font-size:11px;font-style:normal;text-transform:uppercase;letter-spacing:.1em;color:var(--ox)}
+.orn{display:flex;align-items:center;gap:14px;color:var(--ox);margin:0 0 28px}.orn:before,.orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#000 0 60%,transparent 60% 100%);background-size:6px 1px}.orn svg{width:16px;height:16px}
+.plaque{display:inline-block;border:1px solid var(--ox);outline:1px solid var(--ox);outline-offset:2px;border-radius:3px;color:var(--ox);padding:3px 9px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;background:#fff}
+.tile .im{position:relative}.tile .im .plaque{position:absolute;left:10px;top:10px;z-index:2}
+.tile .no{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;color:#777;letter-spacing:.08em}
+.tile .b{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;text-transform:none;letter-spacing:0}
+.tile .p{font-family:Helvetica,Arial,sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.tile img{filter:grayscale(.25) contrast(1.03)}
+.info h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:600;text-transform:none;letter-spacing:0;line-height:1.1}
+.info .no{font-family:"IBM Plex Mono",monospace;font-size:10px;color:#777;margin-bottom:10px}
+.btn{background:var(--ox)}.btn:hover{background:#000}
+footer .fb{font-family:"UnifrakturCook",serif;font-size:20px;text-transform:none}
+footer{position:relative}footer:before{content:"";position:absolute;left:0;right:0;top:-7px;height:6px;background:repeating-linear-gradient(90deg,var(--ox) 0 2px,transparent 2px 7px,#000 7px 8px,transparent 8px 14px)}
