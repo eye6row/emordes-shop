@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMORDES</title><meta name="description" content="Emordes Studio shop. Trinkets, objects, things to wear and stationery."><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="#/">EMORDES</a><nav id="nav"></nav></header><main id="app"></main>
+<footer><span>Emordes Studio, San Francisco</span><a href="mailto:jh@emordes.studio">jh@emordes.studio</a></footer>
+<script>
+var CATS=["Trinkets","Objects","Things to Wear","Stationery"];var P=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function price(p){return p.price?"$"+p.price:"Coming soon"}
+function tile(p){var im=p.images.length?'<img src="'+p.images[0]+'" alt="'+esc(p.name)+'" loading="lazy">'+(p.images[1]?'<img src="'+p.images[1]+'" alt="" loading="lazy">':''):'<span class="ph">Coming soon</span>';
+return '<a class="tile" href="#/p/'+p.id+'"><div class="im">'+im+'</div><div class="b">'+esc(p.name)+'<br><span class="p">'+price(p)+'</span></div></a>'}
+function render(){var h=location.hash.replace(/^#\/?/,"");var app=document.getElementById("app");var cur=h.indexOf("c/")==0?decodeURIComponent(h.slice(2)):"";
+document.getElementById("nav").innerHTML='<a href="#/" class="'+(!cur&&h.indexOf("p/")!=0?"on":"")+'">All</a>'+CATS.map(function(c){return'<a href="#/c/'+encodeURIComponent(c)+'" class="'+(c==cur?"on":"")+'">'+c+'</a>'}).join("");
+window.scrollTo(0,0);
+if(h.indexOf("p/")==0){var p=P.filter(function(x){return x.id==h.slice(2)})[0];if(!p){app.innerHTML='<p>Not found.</p>';return}
+var imgs=p.images.length?p.images.map(function(s){return'<img src="'+s+'" alt="'+esc(p.name)+'">'}).join(""):'<div class="ph">Coming soon</div>';
+var sub=encodeURIComponent("Inquiry: "+p.name);var label=p.price?"Inquire / Buy":"Inquire";
+app.innerHTML='<a class="crumb" href="#/c/'+encodeURIComponent(p.category)+'">&larr; '+p.category+'</a><div class="pdp"><div class="imgs">'+imgs+'</div><div class="info"><h1>'+esc(p.name)+'</h1><div>'+price(p)+'</div><p>'+esc(p.description)+'</p><div>'+p.category+'</div><a class="btn" href="mailto:jh@emordes.studio?subject='+sub+'">'+label+'</a></div></div>';document.title=p.name+" | EMORDES";return}
+document.title="EMORDES";var list=cur?P.filter(function(x){return x.category==cur}):P;
+app.innerHTML='<div class="title">'+(cur||"All")+' ('+list.length+')</div><div class="grid">'+list.map(tile).join("")+'</div>'}
+fetch("products.json").then(function(r){return r.json()}).then(function(d){P=d;render()});window.addEventListener("hashchange",render);
+</script></body></html>
