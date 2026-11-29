@@ -5,8 +5,7 @@
     "category": "Trinkets",
     "price": null,
     "images": [
-      "img/dog-tag.jpg",
-      "img/dog-tag-2.jpg"
+      "img/dog-tag.png"
     ],
     "description": "Matte steel dog tag on a ball chain. 1/1 numbered edition.",
     "status": "soon"
@@ -17,18 +16,7 @@
     "category": "Stationery",
     "price": 60,
     "images": [
-      "img/face-chart-001.jpg"
-    ],
-    "description": "Original face chart drawing on vintage paper. One of one.",
-    "status": "available"
-  },
-  {
-    "id": "face-chart-002",
-    "name": "Face Chart 002",
-    "category": "Stationery",
-    "price": 60,
-    "images": [
-      "img/face-chart-002.jpg"
+      "img/paper.png"
     ],
     "description": "Original face chart drawing on vintage paper. One of one.",
     "status": "available"
@@ -38,16 +26,152 @@
     "name": "Lace-up knee-high socks",
     "category": "Things to Wear",
     "price": null,
-    "images": [],
+    "images": [
+      "img/socks.png"
+    ],
     "description": "Details to come.",
     "status": "soon"
   },
   {
-    "id": "objects-placeholder",
-    "name": "Objects, new piece",
+    "id": "candle",
+    "name": "Pillar candle",
     "category": "Objects",
     "price": null,
-    "images": [],
+    "images": [
+      "img/candle.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "charm",
+    "name": "Charm keyring",
+    "category": "Trinkets",
+    "price": null,
+    "images": [
+      "img/charm.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "tee",
+    "name": "T-shirt",
+    "category": "Things to Wear",
+    "price": null,
+    "images": [
+      "img/tee.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "face-chart-002",
+    "name": "Face Chart 002",
+    "category": "Stationery",
+    "price": 60,
+    "images": [
+      "img/paper2.png"
+    ],
+    "description": "Original face chart drawing on vintage paper. One of one.",
+    "status": "available"
+  },
+  {
+    "id": "vase",
+    "name": "Vase",
+    "category": "Objects",
+    "price": null,
+    "images": [
+      "img/vase.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "ring",
+    "name": "Signet ring",
+    "category": "Trinkets",
+    "price": null,
+    "images": [
+      "img/ring.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "notebook",
+    "name": "Notebook",
+    "category": "Stationery",
+    "price": null,
+    "images": [
+      "img/notebook.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "beanie",
+    "name": "Beanie",
+    "category": "Things to Wear",
+    "price": null,
+    "images": [
+      "img/beanie.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "hanger",
+    "name": "Hanger",
+    "category": "Objects",
+    "price": null,
+    "images": [
+      "img/hanger.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "pin",
+    "name": "Safety pin brooch",
+    "category": "Trinkets",
+    "price": null,
+    "images": [
+      "img/pin.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "envelope",
+    "name": "Envelope set",
+    "category": "Stationery",
+    "price": null,
+    "images": [
+      "img/envelope.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "tote",
+    "name": "Tote bag",
+    "category": "Things to Wear",
+    "price": null,
+    "images": [
+      "img/tote.png"
+    ],
+    "description": "Details to come.",
+    "status": "soon"
+  },
+  {
+    "id": "dish",
+    "name": "Trinket dish",
+    "category": "Objects",
+    "price": null,
+    "images": [
+      "img/dish.png"
+    ],
     "description": "Details to come.",
     "status": "soon"
   }

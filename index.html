@@ -7,16 +7,16 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function price(p){return p.price?"$"+p.price:"Coming soon"}
 var ORN='<div class="orn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M8 1v14M1 8h14"/><circle cx="8" cy="8" r="3"/><path d="M8 1l-2 2h4zM8 15l-2-2h4zM1 8l2-2v4zM15 8l-2-2v4z" fill="currentColor"/></svg></div>';
 function num(p){var i=P.indexOf(p)+1;return "No. "+(i<10?"00":"0")+i+" / EMS-26"}
-function tile(p){var im=p.images.length?'<img src="'+p.images[0]+'" alt="'+esc(p.name)+'" loading="lazy">'+(p.images[1]?'<img src="'+p.images[1]+'" alt="" loading="lazy">':''):'<span class="ph">Coming soon</span>';
-return '<a class="tile" href="#/p/'+p.id+'"><div class="im"><span class="plaque">'+p.category+'</span>'+im+'</div><div class="b"><span class="no">'+num(p)+'</span><br>'+esc(p.name)+'<br><span class="p">'+price(p)+'</span></div></a>'}
+function tile(p,i){var r=((i*37)%11-5)*1.6;return '<a class="it" style="--r:'+r+'deg" href="#/p/'+p.id+'" aria-label="'+esc(p.name)+'"><img src="'+p.images[0]+'" alt="'+esc(p.name)+' (blank mockup)" loading="lazy"><span class="lab"><span class="no">'+num(p)+'</span>'+esc(p.name)+'<span class="p">'+price(p)+'</span></span></a>'}
 function render(){var h=location.hash.replace(/^#\/?/,"");var app=document.getElementById("app");var cur=h.indexOf("c/")==0?decodeURIComponent(h.slice(2)):"";
 document.getElementById("nav").innerHTML='<a href="#/" class="'+(!cur&&h.indexOf("p/")!=0?"on":"")+'">All</a>'+CATS.map(function(c){return'<a href="#/c/'+encodeURIComponent(c)+'" class="'+(c==cur?"on":"")+'">'+c+'</a>'}).join("");
 window.scrollTo(0,0);
 if(h.indexOf("p/")==0){var p=P.filter(function(x){return x.id==h.slice(2)})[0];if(!p){app.innerHTML='<p>Not found.</p>';return}
 var imgs=p.images.length?p.images.map(function(s){return'<img src="'+s+'" alt="'+esc(p.name)+'">'}).join(""):'<div class="ph">Coming soon</div>';
 var sub=encodeURIComponent("Inquiry: "+p.name);var label=p.price?"Inquire / Buy":"Inquire";
-app.innerHTML='<a class="crumb" href="#/c/'+encodeURIComponent(p.category)+'">&larr; '+p.category+'</a><div class="pdp"><div class="imgs">'+imgs+'</div><div class="info"><div class="no">'+num(p)+'</div><span class="plaque">'+p.category+'</span><h1 style="margin-top:14px">'+esc(p.name)+'</h1><div>'+price(p)+'</div><p>'+esc(p.description)+'</p><a class="btn" href="mailto:jh@emordes.studio?subject='+sub+'">'+label+'</a></div></div>';document.title=p.name+" | EMORDES";return}
+app.innerHTML='<a class="crumb" href="#/c/'+encodeURIComponent(p.category)+'">&larr; '+p.category+'</a><div class="pdp"><div class="imgs">'+imgs+'</div><div class="info"><div class="no">'+num(p)+'</div><span class="plaque">'+p.category+'</span><h1 style="margin-top:14px">'+esc(p.name)+'</h1><div>'+price(p)+'</div><p>'+esc(p.description)+'</p><div class="mock">Image shown is a blank mockup.</div><a class="btn" href="mailto:jh@emordes.studio?subject='+sub+'">'+label+'</a></div></div>';document.title=p.name+" | EMORDES";return}
 document.title="EMORDES";var list=cur?P.filter(function(x){return x.category==cur}):P;
-app.innerHTML='<div class="title">'+(cur||"All")+' <small>'+list.length+' '+(list.length==1?"piece":"pieces")+'</small></div>'+ORN+'<div class="grid">'+list.map(tile).join("")+'</div>'}
+app.innerHTML='<div class="cnt">'+(cur||"All")+', '+list.length+' '+(list.length==1?"piece":"pieces")+'</div><div class="flat">'+list.map(tile).join("")+'</div>'}
 fetch("products.json").then(function(r){return r.json()}).then(function(d){P=d;render()});window.addEventListener("hashchange",render);
+document.getElementById("app").addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".it");if(!a||!window.matchMedia("(hover:none)").matches)return;if(!a.classList.contains("on")){ev.preventDefault();[].forEach.call(document.querySelectorAll(".it.on"),function(x){x.classList.remove("on")});a.classList.add("on")}});
 </script></body></html>
