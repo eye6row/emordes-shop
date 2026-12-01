@@ -174,5 +174,14 @@
     ],
     "description": "Details to come.",
     "status": "soon"
+  },
+  {
+    "id": "event-planning-guide",
+    "name": "Event Planning Guide",
+    "category": "Digital",
+    "price": 5,
+    "images": [],
+    "description": "A 9-page planning guide for shows, shoots and gatherings. Concept, 8-week timeline, budget, call sheet, run of show, day-of checklist and wrap. Digital PDF, delivered by email.",
+    "status": "available"
   }
 ]
