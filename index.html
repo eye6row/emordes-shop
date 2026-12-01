@@ -1,22 +1,37 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EMORDES</title><meta name="description" content="Emordes Studio shop. Trinkets, objects, things to wear and stationery."><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="#/">EMORDES</a><nav id="nav"></nav></header><div class="tartan"></div><main id="app"></main>
+<div class="top"><a class="wm" href="#/">Emordes</a><nav><a href="#/store">Store</a><a href="#/about">Emordes</a><a href="#/c/Objects">Objects</a><button id="bagb" type="button">Bag 0</button></nav></div>
+<main id="app"></main>
 <footer><span class="fb">Emordes</span><span>Studio, San Francisco</span><a href="mailto:jh@emordes.studio">jh@emordes.studio</a></footer>
+<div class="dim" id="dim"></div>
+<aside class="dr" id="dr" aria-label="Bag"><header><span>Bag</span><button id="x" type="button">Close</button></header><ul id="bl"></ul><div class="tot"><span>Total</span><span id="tt">$0</span></div><a class="btn" id="inq" href="mailto:jh@emordes.studio">Inquire to order</a><p class="note">No online checkout yet. Sending the inquiry emails Emordes directly.</p></aside>
 <script>
-var CATS=["Trinkets","Objects","Things to Wear","Stationery"];var P=[];
+var CATS=["Trinkets","Objects","Things to Wear","Stationery"];var P=[];var BAG=[];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function price(p){return p.price?"$"+p.price:"Coming soon"}
-var ORN='<div class="orn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M8 1v14M1 8h14"/><circle cx="8" cy="8" r="3"/><path d="M8 1l-2 2h4zM8 15l-2-2h4zM1 8l2-2v4zM15 8l-2-2v4z" fill="currentColor"/></svg></div>';
-function num(p){var i=P.indexOf(p)+1;return "No. "+(i<10?"00":"0")+i+" / EMS-26"}
-function tile(p,i){var r=((i*37)%11-5)*1.6;return '<a class="it" style="--r:'+r+'deg" href="#/p/'+p.id+'" aria-label="'+esc(p.name)+'"><img src="'+p.images[0]+'" alt="'+esc(p.name)+' (blank mockup)" loading="lazy"><span class="lab"><span class="no">'+num(p)+'</span>'+esc(p.name)+'<span class="p">'+price(p)+'</span></span></a>'}
-function render(){var h=location.hash.replace(/^#\/?/,"");var app=document.getElementById("app");var cur=h.indexOf("c/")==0?decodeURIComponent(h.slice(2)):"";
-document.getElementById("nav").innerHTML='<a href="#/" class="'+(!cur&&h.indexOf("p/")!=0?"on":"")+'">All</a>'+CATS.map(function(c){return'<a href="#/c/'+encodeURIComponent(c)+'" class="'+(c==cur?"on":"")+'">'+c+'</a>'}).join("");
-window.scrollTo(0,0);
-if(h.indexOf("p/")==0){var p=P.filter(function(x){return x.id==h.slice(2)})[0];if(!p){app.innerHTML='<p>Not found.</p>';return}
+function num(p){var i=P.indexOf(p)+1;return (i<10?"0":"")+i}
+function cell(p){return '<a class="cell" href="#/p/'+p.id+'" aria-label="'+esc(p.name)+'"><span class="im"><img src="'+p.images[0]+'" alt="'+esc(p.name)+' (blank mockup)" loading="lazy"></span><span class="n">'+num(p)+'</span><span class="c">'+p.category+'</span>'+(p.price?'<button class="add" type="button" data-add="'+p.id+'">Add to bag</button>':'')+'<span class="m"><span class="nm">'+esc(p.name)+'</span><span>'+price(p)+'</span></span></a>'}
+function bar(cur){return '<div class="bar"><a href="#/store" class="'+(!cur?"on":"")+'">All</a>'+CATS.map(function(c){return'<a href="#/c/'+encodeURIComponent(c)+'" class="'+(c==cur?"on":"")+'">'+c+'</a>'}).join("")+'</div>'}
+function render(){var h=location.hash.replace(/^#\/?/,"");var app=document.getElementById("app");if(!P.length)return;
+var store=h=="store";if(!store)window.scrollTo(0,0);
+if(h=="about"){document.title="Emordes";app.innerHTML='<div class="pg"><div class="about">Emordes is a small studio in San Francisco making trinkets, objects, things to wear and stationery. Everything here is a mockup for now. Pieces arrive one at a time.<small>Questions or orders, <a href="mailto:jh@emordes.studio" style="border-bottom:1px solid">jh@emordes.studio</a></small></div></div>';return}
+if(h.indexOf("p/")==0){var p=P.filter(function(x){return x.id==h.slice(2)})[0];if(!p){app.innerHTML='<div class="pg"><div class="about">Not found.</div></div>';return}
 var imgs=p.images.length?p.images.map(function(s){return'<img src="'+s+'" alt="'+esc(p.name)+'">'}).join(""):'<div class="ph">Coming soon</div>';
-var sub=encodeURIComponent("Inquiry: "+p.name);var label=p.price?"Inquire / Buy":"Inquire";
-app.innerHTML='<a class="crumb" href="#/c/'+encodeURIComponent(p.category)+'">&larr; '+p.category+'</a><div class="pdp"><div class="imgs">'+imgs+'</div><div class="info"><div class="no">'+num(p)+'</div><span class="plaque">'+p.category+'</span><h1 style="margin-top:14px">'+esc(p.name)+'</h1><div>'+price(p)+'</div><p>'+esc(p.description)+'</p><div class="mock">Image shown is a blank mockup.</div><a class="btn" href="mailto:jh@emordes.studio?subject='+sub+'">'+label+'</a></div></div>';document.title=p.name+" | EMORDES";return}
-document.title="EMORDES";var list=cur?P.filter(function(x){return x.category==cur}):P;
-app.innerHTML='<div class="cnt">'+(cur||"All")+', '+list.length+' '+(list.length==1?"piece":"pieces")+'</div><div class="flat">'+list.map(tile).join("")+'</div>'}
-fetch("products.json").then(function(r){return r.json()}).then(function(d){P=d;render()});window.addEventListener("hashchange",render);
-document.getElementById("app").addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest(".it");if(!a||!window.matchMedia("(hover:none)").matches)return;if(!a.classList.contains("on")){ev.preventDefault();[].forEach.call(document.querySelectorAll(".it.on"),function(x){x.classList.remove("on")});a.classList.add("on")}});
+var sub=encodeURIComponent("Inquiry: "+p.name);
+app.innerHTML='<div class="pg"><div class="pdp"><div class="imgs">'+imgs+'</div><div class="info"><a class="crumb" href="#/c/'+encodeURIComponent(p.category)+'">&larr; '+p.category+'</a><div class="no">'+num(p)+' / '+p.category+'</div><h1>'+esc(p.name)+'</h1><div>'+price(p)+'</div><p>'+esc(p.description)+'</p><div class="mock">Image shown is a blank mockup.</div>'+(p.price?'<button class="btn" type="button" data-add="'+p.id+'">Add to bag</button>':'')+'<a class="btn o" href="mailto:jh@emordes.studio?subject='+sub+'">'+(p.price?"Inquire / Buy":"Inquire")+'</a></div></div></div>';document.title=p.name+" | EMORDES";return}
+var cur=h.indexOf("c/")==0?decodeURIComponent(h.slice(2)):"";var list=cur?P.filter(function(x){return x.category==cur}):P;document.title="EMORDES";
+var hero=(!cur&&h!="store")?'<section class="hero"><span class="t">Objects for the<br>well dressed</span><img src="img/'+"hanger.png"+'" alt=""><a class="s" href="#/store">Shop now</a></section><div id="products"></div>':'<div class="pg"></div>';
+app.innerHTML=hero+bar(cur)+'<div class="grid">'+list.map(cell).join("")+'</div>';
+if(store){var b=document.querySelector(".bar");if(b)b.scrollIntoView()}}
+function bagUI(){document.getElementById("bagb").textContent="Bag "+BAG.length;var t=0;
+document.getElementById("bl").innerHTML=BAG.length?BAG.map(function(p,i){t+=p.price;return'<li><img src="'+p.images[0]+'" alt=""><span>'+esc(p.name)+'<br><span class="em">$'+p.price+'</span></span><button type="button" data-rm="'+i+'">Remove</button></li>'}).join(""):'<li class="em">Your bag is empty.</li>';
+document.getElementById("tt").textContent="$"+t;
+var body=BAG.length?"I would like to order:%0D%0A"+BAG.map(function(p){return encodeURIComponent("- "+p.name+" ($"+p.price+")")}).join("%0D%0A"):"";
+document.getElementById("inq").href="mailto:jh@emordes.studio?subject="+encodeURIComponent("Order inquiry")+"&body="+body}
+function drawer(o){document.getElementById("dr").classList.toggle("on",o);document.getElementById("dim").classList.toggle("on",o)}
+document.addEventListener("click",function(e){var t=e.target;var a=t.closest&&t.closest("[data-add]");
+if(a){e.preventDefault();e.stopPropagation();var p=P.filter(function(x){return x.id==a.getAttribute("data-add")})[0];BAG.push(p);bagUI();drawer(true);return}
+var r=t.closest&&t.closest("[data-rm]");if(r){BAG.splice(+r.getAttribute("data-rm"),1);bagUI();return}
+if(t.id=="bagb"){drawer(true)}if(t.id=="x"||t.id=="dim")drawer(false)});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")drawer(false)});
+fetch("products.json").then(function(r){return r.json()}).then(function(d){P=d;bagUI();render()});window.addEventListener("hashchange",render);
 </script></body></html>
