@@ -25,7 +25,7 @@ var hero=home?'<section class="hero"><span class="ht">Objects for the well dress
 app.innerHTML=hero+bar(cur)+'<div class="grid" id="products">'+list.map(card).join("")+'</div>'+(home?'<section class="tag"><span class="big">Emordes</span><p>Somewhere between object and ornament.</p></section>'+nl():nl());
 if(h=="store"){var b=document.querySelector(".bar");if(b)b.scrollIntoView()}}
 function bagUI(){document.getElementById("bagb").textContent="Cart "+BAG.length;var t=0;
-document.getElementById("bl").innerHTML=BAG.length?BAG.map(function(p,i){t+=p.price;return'<li><b></b><span>'+esc(p.name)+'<br><span class="em"></body></html>+p.price+'.00</span></span><button type="button" data-rm="'+i+'">Remove</button></li>'}).join(""):'<li class="em">Your bag is empty.</li>';
+document.getElementById("bl").innerHTML=BAG.length?BAG.map(function(p,i){t+=p.price;return'<li><b></b><span>'+esc(p.name)+'<br><span class="em">$'+p.price+'.00</span></span><button type="button" data-rm="'+i+'">Remove</button></li>'}).join(""):'<li class="em">Your bag is empty.</li>';
 document.getElementById("tt").textContent="$"+t+".00";
 var body=BAG.length?"I would like to order:%0D%0A"+BAG.map(function(p){return encodeURIComponent("- "+p.name+" ($"+p.price+")")}).join("%0D%0A"):"";
 document.getElementById("inq").href="mailto:jh@emordes.studio?subject="+encodeURIComponent("Order inquiry")+"&body="+body}
