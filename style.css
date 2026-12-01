@@ -66,3 +66,4 @@ footer .ln{display:flex;justify-content:space-between;color:var(--mut);flex-wrap
 .dr .em{color:var(--mut)}
 .dr .tot{display:flex;justify-content:space-between;padding:12px 0}
 .dr .note{color:var(--mut);margin-top:10px;font-size:10px}
+.bar{scroll-margin-top:40px;padding-top:14px}
