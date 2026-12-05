@@ -67,3 +67,10 @@ footer .ln{display:flex;justify-content:space-between;color:var(--mut);flex-wrap
 .dr .tot{display:flex;justify-content:space-between;padding:12px 0}
 .dr .note{color:var(--mut);margin-top:10px;font-size:10px}
 .bar{scroll-margin-top:40px;padding-top:14px}
+
+.list{text-align:center;padding:48px 16px;border-top:1px solid #e5e5e5}
+.list .lt{font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin:0}
+.list .ls{color:#888;font-size:12px;margin:6px 0 16px}
+.list form{display:flex;justify-content:center;max-width:360px;margin:0 auto}
+.list input{flex:1;border:1px solid #000;padding:10px;font:inherit;font-size:12px;border-radius:0;min-width:0}
+.list button{background:#000;color:#fff;border:1px solid #000;padding:10px 18px;font:inherit;font-size:12px;cursor:pointer;border-radius:0}
